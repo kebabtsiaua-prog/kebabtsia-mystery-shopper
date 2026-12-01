@@ -1,0 +1,37 @@
+# Не дає безкоштовному Supabase поставити проєкт на паузу.
+# Supabase призупиняє безкоштовний проєкт після ~7 днів без запитів,
+# і тоді бот показує «Помилка з'єднання». Тут — легкий запит до бази щодня.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "23 7 * * *"   # щодня о 07:23 UTC
+  workflow_dispatch: {}     # можна запустити вручну: Actions → Run workflow
+
+permissions:
+  actions: write            # щоб сам себе тримати увімкненим (див. останній крок)
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Запит до бази
+        env:
+          # Публічний (publishable) ключ: призначений для браузера, даних не відкриває
+          # без дозволів RLS.
+          KEY: sb_publishable_Hp5rKYQiMFpxrB2Yzk0FsA_nnaUVFeT
+          URL: https://iohjhsexdgxamuafccht.supabase.co
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 \
+            -H "apikey: $KEY" "$URL/rest/v1/locations?select=id&limit=1")
+          echo "HTTP $code"
+          if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
+            echo "::error::Supabase не відповідає (можливо, проєкт уже на паузі — відновіть його в панелі Supabase)"
+            exit 1
+          fi
+
+      - name: Не дати GitHub вимкнути цей розклад
+        # GitHub вимикає розклади в публічних репозиторіях після 60 днів без комітів.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"
