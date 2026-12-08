@@ -378,6 +378,28 @@
     .rdet{grid-template-columns:repeat(3,minmax(0,1fr));}
     .rsec{grid-template-columns:220px minmax(0,1fr) 48px 44px; grid-template-areas:"nm tr pc of"; align-items:center;}
   }
+  /* ---- Доступи v2 ---- */
+  .codecard{margin-top:12px; background:#16181d; color:#fff; border-radius:18px; padding:16px;}
+  .codecard .lbl{color:rgba(255,255,255,.55);}
+  html.tg-dark .codecard{background:#0b0c0f; border:1px solid rgba(255,255,255,.12);}
+  .cc-tiles{display:flex; gap:7px; margin:12px 0 10px;}
+  .cc-tiles span{flex:1; min-width:0; max-width:56px; aspect-ratio:.82; display:grid; place-items:center; background:rgba(255,255,255,.1); border-radius:11px;
+    font:800 26px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace; user-select:all;}
+  .cc-note{font-size:12.5px; color:rgba(255,255,255,.6); line-height:1.4;}
+  .cc-link{font-size:12.5px; color:#8ab4ff; word-break:break-all; margin-bottom:6px; user-select:all;}
+  .cc-btns{display:flex; gap:8px; margin-top:14px;}
+  .cc-btns button{flex:1; padding:12px; border:none; border-radius:12px; font:inherit; font-size:15px; font-weight:700; background:#fff; color:#111; cursor:pointer;}
+  .cc-btns button.dk{background:rgba(255,255,255,.12); color:#fff;}
+  .pp-cap{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--hint); margin:12px 0 2px;}
+  .pp{display:flex; align-items:center; gap:11px; padding:10px 0; border-bottom:1px solid var(--sep);}
+  .pp:last-child{border-bottom:none;}
+  .av{width:38px; height:38px; border-radius:50%; background:var(--field); display:grid; place-items:center; font-size:13px; font-weight:800; color:var(--link); flex-shrink:0;}
+  .av.wait{background:none; border:1.5px dashed var(--sep); color:var(--hint);}
+  .pp-tx{flex:1; min-width:0;}
+  .pp-tx b{display:block; font-size:14.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pp-tx small{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:3px; font-size:12px; color:var(--hint);}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.04em; font-variant-numeric:tabular-nums;}
+  .pp-rm{flex-shrink:0; border:none; background:var(--Rt); color:var(--R); font:inherit; font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer;}
 </style>
 </head>
 <body>
@@ -928,13 +950,16 @@ function startTour(){
 }
 
 function codeGenBlock(){
-  return `<div class="h2"><b>🔑 Код доступу для покупця</b></div>
+  return `<div class="h2"><b>Код для покупця</b><span>одноразовий, на одну перевірку</span></div>
     <div class="card pad">
       <div id="cgLocHolder" style="margin-bottom:9px"></div>
       <button id="cgBtn" class="abtn">Згенерувати код</button>
       <div id="cgResult"></div>
     </div>`;
 }
+const codeTiles = c => `<div class="cc-tiles">${[...String(c)].map(ch=>`<span>${escH(ch)}</span>`).join("")}</div>`;
+const initials = n => (String(n||"?").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2)||"?").toUpperCase();
+function confirmAsk(msg){ return new Promise(res=>{ try{ if(tg?.showConfirm) return tg.showConfirm(msg, ok=>res(!!ok)); }catch(e){} res(confirm(msg)); }); }
 async function copyText(t){
   try{ await navigator.clipboard.writeText(t); return true; }
   catch(_){
@@ -957,11 +982,11 @@ function attachCodeGen(){
     try{
       const res = await api("generate_code", { location_id: loc.id });
       if(res.ok){
-        rd.innerHTML = `<div class="code-box">
+        rd.innerHTML = `<div class="codecard">
           <div class="lbl">${escH(res.location_name)} · ${escH(res.period?monthLabel(res.period):"")}</div>
-          <div class="cd">${escH(res.code)}</div>
-          <div class="code-btns"><button class="abtn" id="cgCopy">Скопіювати</button>${tg?`<button class="abtn ghost" id="cgShare">Надіслати</button>`:""}</div>
-          <div style="font-size:12px;color:var(--hint);margin-top:9px">Одноразовий. Надішліть покупцю.</div></div>`;
+          ${codeTiles(res.code)}
+          <div class="cc-note">Одноразовий. Надішліть покупцю, він введе його в анкеті.</div>
+          <div class="cc-btns"><button id="cgCopy">Скопіювати</button>${tg?`<button class="dk" id="cgShare">✈ Надіслати</button>`:""}</div></div>`;
         const cp=document.getElementById("cgCopy");
         cp.onclick = async () => {
           const ok = await copyText(res.code);
@@ -994,7 +1019,7 @@ function adminMgmtBlock(){
       <button id="aiBtn" class="abtn">Створити запрошення</button>
       <div id="aiResult"></div>
       <div id="aiList" style="margin-top:10px"></div>
-      <div style="font-size:14px;font-weight:700;margin:16px 0 2px">Мають доступ</div>
+      <div class="pp-cap" style="margin-top:16px">Мають доступ · <span id="aaCount">${ADMIN_ADMINS.length}</span></div>
       <div id="aaList"></div>
       <details style="margin-top:12px"><summary style="font-size:13px;color:var(--link);cursor:pointer">Додати за Telegram ID</summary>
         <div style="font-size:12.5px;color:var(--hint);margin:9px 0">Людина відкриває <b>@userinfobot</b> → отримує свій ID → впиши його сюди.</div>
@@ -1015,12 +1040,12 @@ async function reloadAdmins(){
 }
 function renderInviteList(){
   const box=document.getElementById("aiList"); if(!box) return;
-  box.innerHTML = ADMIN_INVITES.length ? `<div style="font-size:12px;color:var(--hint);margin-bottom:2px">Чекають, поки людина натисне «Старт»:</div>` +
-    ADMIN_INVITES.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--sep)">
-      <div><div style="font-size:13.5px;font-weight:600">${escH(i.full_name)}${i.is_super?` <span style="font-size:11px;color:var(--btn);font-weight:700">головний</span>`:""}</div>
-        <div style="font-size:12px;color:var(--hint);letter-spacing:1px">${escH(i.code)}</div></div>
-      <span class="ai-rm" data-c="${escH(i.code)}" style="font-size:13px;color:var(--no);cursor:pointer;font-weight:600">скасувати</span></div>`).join("") : "";
+  box.innerHTML = ADMIN_INVITES.length ? `<div class="pp-cap">Запрошені · ${ADMIN_INVITES.length}</div>` +
+    ADMIN_INVITES.map(i=>`<div class="pp"><span class="av wait">${escH(initials(i.full_name))}</span>
+      <div class="pp-tx"><b>${escH(i.full_name)}</b><small><span class="pill p-warn"><i></i>чекає «Старт»</span> <span class="mono">${escH(i.code)}</span>${i.is_super?" · головний":""}</small></div>
+      <button class="pp-rm ai-rm" data-c="${escH(i.code)}" data-n="${escH(i.full_name)}">Скасувати</button></div>`).join("") : "";
   box.querySelectorAll(".ai-rm").forEach(x=>x.onclick=async()=>{
+    if(!await confirmAsk(`Скасувати запрошення для ${x.dataset.n}?`)) return;
     const res=await api("cancel_invite",{code:x.dataset.c});
     if(res.ok) reloadAdmins(); else alertMsg("Не вдалося скасувати: "+(res.error||"?"));
   });
@@ -1039,12 +1064,12 @@ function attachInvite(){
       const res=await api("create_invite",{name, is_super: role._getVal()===ROLE_SUPER});
       if(res.ok && res.link){
         const text=inviteText(res);
-        rd.innerHTML=`<div class="code-box">
+        rd.innerHTML=`<div class="codecard">
           <div class="lbl">${escH(res.name)} · ${res.is_super?"головний адмін":"адмін"}</div>
-          <div class="cd">${escH(res.code)}</div>
-          <div style="font-size:13px;text-align:left;white-space:pre-wrap;word-break:break-word;margin-bottom:12px;user-select:all">${escH(text)}</div>
-          <div class="code-btns"><button class="abtn" id="aiCopy">Скопіювати</button>${tg?`<button class="abtn ghost" id="aiShare">Надіслати</button>`:""}</div>
-          <div style="font-size:12px;color:var(--hint);margin-top:9px">Одноразове, діє 7 днів.</div></div>`;
+          ${codeTiles(res.code)}
+          <div class="cc-link">${escH(res.link)}</div>
+          <div class="cc-note">Одноразове посилання, діє 7 днів. Людина відкриє його й натисне «Старт».</div>
+          <div class="cc-btns"><button id="aiCopy">Скопіювати</button>${tg?`<button class="dk" id="aiShare">✈ Надіслати</button>`:""}</div></div>`;
         nameEl.value="";
         const cp=document.getElementById("aiCopy");
         cp.onclick=async()=>{
@@ -1065,16 +1090,17 @@ function attachInvite(){
 }
 function renderAdminList(){
   const box=document.getElementById("aaList"); if(!box) return;
+  { const c=document.getElementById("aaCount"); if(c) c.textContent=ADMIN_ADMINS.length; }
   box.innerHTML = ADMIN_ADMINS.map(a=>{
     const self = SESSION_ID && String(a.telegram_id)===String(SESSION_ID);
-    const badge = a.is_super ? ` <span style="font-size:11px;color:var(--btn);font-weight:700">головний</span>` : "";
-    const rm = self ? `<span style="font-size:12px;color:var(--hint)">це ви</span>`
-      : `<span class="aa-rm" data-id="${a.telegram_id}" style="font-size:13px;color:var(--no);cursor:pointer;font-weight:600">прибрати</span>`;
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--sep)">
-      <div><div style="font-size:14px;font-weight:600">${a.full_name||"—"}${badge}</div>
-        <div style="font-size:12px;color:var(--hint);font-variant-numeric:tabular-nums">ID: ${a.telegram_id}</div></div>${rm}</div>`;
+    const role = a.is_super ? `<span class="pill p-acc" style="cursor:default">Головний</span>` : `<span class="pill p-mute">Адмін</span>`;
+    const rm = self ? `<span class="pill p-ok">це ви</span>`
+      : `<button class="pp-rm aa-rm" data-id="${a.telegram_id}" data-n="${escH(a.full_name||"цю людину")}">Прибрати</button>`;
+    return `<div class="pp"><span class="av">${escH(initials(a.full_name))}</span>
+      <div class="pp-tx"><b>${escH(a.full_name||"—")}</b><small>${role} <span class="mono">ID ${a.telegram_id}</span></small></div>${rm}</div>`;
   }).join("") || `<div style="font-size:13px;color:var(--hint)">Поки лише ви.</div>`;
   box.querySelectorAll(".aa-rm").forEach(x=>x.onclick=async()=>{
+    if(!await confirmAsk(`Прибрати доступ для ${x.dataset.n}? Кабінет у нього закриється.`)) return;
     const res=await api("remove_admin",{telegram_id:+x.dataset.id});
     if(res.ok) reloadAdmins();
     else alertMsg("Не вдалося прибрати: "+(res.error||"?"));
