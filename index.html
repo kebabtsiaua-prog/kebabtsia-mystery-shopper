@@ -400,6 +400,65 @@
   .pp-tx small{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:3px; font-size:12px; color:var(--hint);}
   .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.04em; font-variant-numeric:tabular-nums;}
   .pp-rm{flex-shrink:0; border:none; background:var(--Rt); color:var(--R); font:inherit; font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer;}
+  /* ---- Покупець v2 ---- */
+  .key-ic,.done-ic{width:76px; height:76px; margin:0 auto 18px; border-radius:22px; display:grid; place-items:center; font-size:38px; background:var(--field);}
+  .done-ic{background:var(--Gt);}
+  .gate h2{font-size:24px; font-weight:800; letter-spacing:-.01em;}
+  .gate p{max-width:340px; margin:0 auto;}
+  .otp{position:relative; max-width:360px; margin:24px auto 0;}
+  .otp-tiles{display:flex; gap:8px;}
+  .otp-tiles span{flex:1; aspect-ratio:.86; border-radius:14px; background:var(--card); border:1.5px solid var(--sep); display:grid; place-items:center;
+    font:800 26px/1 ui-monospace,"SF Mono",Menlo,monospace; color:var(--text);}
+  .otp-tiles span.cur{border-color:var(--btn); box-shadow:0 0 0 3px color-mix(in srgb, var(--btn) 18%, transparent);}
+  .otp input{position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; cursor:text; caret-color:transparent;}
+  .otp-hint{font-size:13px; color:var(--hint); margin-top:10px;} .otp-hint.bad{color:var(--R); font-weight:600;}
+  .steps{list-style:none; counter-reset:st; text-align:left; max-width:360px; margin:28px auto 0; padding:0;}
+  .steps li{counter-increment:st; position:relative; padding:0 0 16px 44px; font-size:14.5px; line-height:1.4;}
+  .steps li::before{content:counter(st); position:absolute; left:0; top:-2px; width:30px; height:30px; border-radius:50%; background:var(--card); border:1px solid var(--sep);
+    display:grid; place-items:center; font-size:13px; font-weight:800; color:var(--link);}
+  .gbtn{display:block; width:100%; max-width:360px; margin:12px auto 0; border:none; border-radius:14px; padding:15px; font:inherit; font-size:16px; font-weight:700;
+    background:var(--btn); color:var(--btn-text); cursor:pointer;}
+  .gbtn:disabled{opacity:.45; cursor:default;}
+  .gbtn.dark{background:var(--text); color:var(--card);}
+  .done-card{max-width:360px; margin:22px auto 0; background:var(--card); border:1px solid var(--sep); border-radius:16px; padding:2px 16px; text-align:left;}
+  .done-card div{display:flex; justify-content:space-between; padding:12px 0; border-top:1px solid var(--sep); font-size:15px;}
+  .done-card div:first-child{border-top:none;} .done-card b{font-variant-numeric:tabular-nums;}
+  .done-bonus{max-width:360px; margin:12px auto 0; background:var(--Yt); border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.45; text-align:left;}
+  .done-note{font-size:13px!important; margin-top:14px!important;}
+  /* шапка анкети */
+  #fhead{position:sticky; top:0; z-index:25; background:var(--card); border-bottom:1px solid var(--sep); padding:12px 16px 10px;}
+  .is-tg #fhead{top:0; padding-top:calc(12px + var(--tg-top,0px)); margin-top:calc(-1 * var(--tg-top,0px));}
+  .fh-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .fh-top b{font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #fhSaved{font-size:12.5px; color:var(--hint); white-space:nowrap;} #fhSaved.ok{color:var(--G); font-weight:600;}
+  .fh-bar{height:6px; border-radius:4px; background:var(--field); margin:9px 0 6px; overflow:hidden;}
+  .fh-bar i{display:block; height:100%; width:0; background:var(--btn); border-radius:4px; transition:width .25s ease;}
+  .fh-sub{display:flex; justify-content:space-between; font-size:12.5px; color:var(--hint); font-variant-numeric:tabular-nums;}
+  .fh-chips{display:flex; gap:6px; overflow-x:auto; margin:10px -16px 0; padding:0 16px; scrollbar-width:none;}
+  .fh-chips::-webkit-scrollbar{display:none;}
+  .fh-chips button{flex-shrink:0; border:1px solid var(--sep); background:var(--bg); color:var(--text); font:inherit; font-size:13px; font-weight:600; padding:6px 11px; border-radius:999px; cursor:pointer; white-space:nowrap;}
+  .fh-chips button em{font-style:normal; color:var(--hint); font-weight:500;}
+  .fh-chips button.done{color:var(--G); background:var(--Gt); border-color:transparent;} .fh-chips button.done em{display:none;}
+  .fh-chips button.done::before{content:"✓ ";}
+  .fh-chips button.cur{background:var(--text); color:var(--card); border-color:var(--text);} .fh-chips button.cur em{color:inherit; opacity:.6; display:inline;}
+  .fh-chips button.cur::before{content:none;}
+  /* питання — окремі картки */
+  #f .cap{font-size:19px; font-weight:800; color:var(--text); text-transform:none; letter-spacing:-.01em; padding:24px 16px 10px; scroll-margin-top:160px;}
+  #f .group{background:none; border:none;}
+  #f .group .row, #f .group .photo{background:var(--card); border:1px solid var(--sep); border-radius:16px; margin:0 16px 10px; padding:14px;}
+  #f .group .row .q, #f label.fld .lab{font-size:15.5px; line-height:1.35; margin-bottom:12px;}
+  #f .seg{gap:8px;} #f .seg button{padding:12px 4px; border-radius:12px; font-size:16px;}
+  #f .scale button{border-radius:10px;}
+  #f .row.missing, #f .photo.missing{box-shadow:none; border:1.5px solid var(--Y); border-radius:16px;}
+  #f .missing .q, #f .missing .lab, #f .missing .name{color:var(--text);}
+  #f .row.missing .q::after, #f .row.missing .lab::after, #f .photo.missing .name::after{content:"без відповіді"; display:table; margin-top:6px; font-size:12px; font-weight:700; color:var(--Y); background:var(--Yt); padding:2px 9px; border-radius:999px;}
+  #jumpMiss{display:none; position:fixed; z-index:31; left:50%; transform:translateX(-50%); bottom:calc(64px + env(safe-area-inset-bottom)); border:none; border-radius:999px; padding:11px 18px;
+    background:var(--text); color:var(--card); font:inherit; font-size:14px; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,.18); cursor:pointer;}
+  .is-tg #jumpMiss{bottom:calc(16px + env(safe-area-inset-bottom));}
+  #jumpMiss.on{display:block;}
+  body.gating #jumpMiss, body.admin #jumpMiss{display:none!important;}
+  body.gating #fhead, body.admin #fhead{display:none;}
+  @media (min-width:720px){ #formwrap{max-width:720px; margin:0 auto;} }
 </style>
 </head>
 <body>
@@ -546,7 +605,8 @@ const data = {location:"", ...Object.fromEntries(
 
 const f = document.getElementById("f");
 const el = h => { const t=document.createElement("template"); t.innerHTML=h.trim(); return t.content.firstChild; };
-function group(cap){ f.append(el(`<div class="cap">${cap}</div>`)); const g=el(`<div class="group"></div>`); f.append(g); return g; }
+function group(cap, id){ f.append(el(`<div class="cap" data-sec="${id||""}">${cap}</div>`)); const g=el(`<div class="group" data-sec="${id||""}"></div>`); f.append(g); return g; }
+const SEC_SHORT = {meta:"Візит",reception:"Прийом",payout:"Розрахунок",quality:"Страви",staff:"Персонал",clean:"Чистота",impression:"Враження",nps:"Підсумок",photos:"Фото"};
 
 // Власний дропдаун у темі Telegram (замість системного <select>)
 function mkSelect(options, {value="", placeholder="— оберіть —", onChange}={}){
@@ -601,7 +661,7 @@ function control(q){
 
 // ================= ЛОКАЦІЯ + МЕТА =================
 (function(){
-  const g = group("Локація та візит");
+  const g = group("Локація та візит","meta");
   const rLoc = el(`<div class="row" id="locRow" data-q="location"><div class="q">Заклад<span class="req">*</span></div></div>`);
   const other = el(`<input type="text" placeholder="Вкажіть адресу закладу" style="margin-top:8px; display:none;">`);
   other.oninput=()=>{data.location=other.value; updateProg();};
@@ -622,7 +682,7 @@ function control(q){
 
 // ================= СЕКЦІЇ =================
 SECTIONS.forEach(s=>{
-  const g = group(s.title);
+  const g = group(s.title, s.id);
   s.q.forEach(q=>{
     const r = el(`<div class="row" data-q="${q.k}"><div class="q">${q.q}${q.req?'<span class="req">*</span>':''}</div></div>`);
     if(!q.t || q.t==="bin"){
@@ -659,8 +719,8 @@ function compressImage(file, maxDim=1280, quality=0.7){
 }
 function readAsDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
 (function(){
-  f.append(el(`<div class="cap">Фотодокази<span class="req">*</span> — обовʼязкові</div>`));
-  const g=el(`<div class="group"></div>`); f.append(g);
+  f.append(el(`<div class="cap" data-sec="photos">Фотодокази<span class="req">*</span> — обовʼязкові</div>`));
+  const g=el(`<div class="group" data-sec="photos"></div>`); f.append(g);
   PHOTOS.forEach(p=>{
     const row=el(`<div class="photo" data-q="${p.k}"><div class="name">${p.label}<span class="req">*</span></div></div>`);
     const img=el(`<img class="thumb">`);
@@ -713,11 +773,93 @@ function validate(){
   miss.forEach(k=>{ const r=document.querySelector(`[data-q="${k}"]`); if(r) r.classList.add("missing"); });
   return miss;
 }
+// ---- шапка анкети: прогрес, розділи, «збережено», до пропущеного ----
+const secOfKey = k => { if(k==="location"||META.some(m=>m.k===k)) return "meta"; if(PHOTOS.some(p=>p.k===k)) return "photos";
+  return SECTIONS.find(s=>s.q.some(q=>q.k===k))?.id; };
+function buildFormHead(){
+  if(document.getElementById("fhead")) return;
+  const ids = ["meta", ...SECTIONS.map(s=>s.id), "photos"];
+  const h = el(`<div id="fhead"><div class="fh-top"><b id="fhLoc">Анкета</b><span id="fhSaved"></span></div>
+    <div class="fh-bar"><i id="fhFill"></i></div>
+    <div class="fh-sub"><span id="fhCnt"></span><span id="fhEta"></span></div>
+    <div class="fh-chips" id="fhChips">${ids.map((id,i)=>`<button type="button" data-sec="${id}"><em>${i+1} ·</em> ${SEC_SHORT[id]||id}</button>`).join("")}</div></div>`);
+  document.getElementById("formwrap").prepend(h);
+  h.querySelectorAll(".fh-chips button").forEach(b=>b.onclick=()=>{ const c=document.querySelector(`.cap[data-sec="${b.dataset.sec}"]`); if(c) scrollToEl(c,"start"); });
+  const jb = el(`<button type="button" id="jumpMiss">↓ До пропущеного</button>`); document.body.append(jb);
+  jb.onclick = () => jumpToMissing();
+  window.addEventListener("scroll", markCurrentSec, {passive:true});
+}
+function scrollToEl(node, block){
+  const hh = (document.getElementById("fhead")?.offsetHeight||0) + 12;
+  const y = node.getBoundingClientRect().top + window.scrollY - (block==="center" ? (innerHeight-node.offsetHeight)/2 : hh);
+  window.scrollTo({top:Math.max(0,y), behavior:"smooth"});
+}
+function visibleReq(){ return requiredKeys().filter(k=>{ const r=document.querySelector(`[data-q="${k}"]`); return !r || r.offsetParent!==null || r.style.display!=="none"; }); }
+function jumpToMissing(){
+  const miss = requiredKeys().filter(k=>!isFilled(data[k])).map(k=>document.querySelector(`[data-q="${k}"]`)).filter(r=>r && r.style.display!=="none");
+  if(!miss.length) return;
+  const hh = (document.getElementById("fhead")?.offsetHeight||0) + 20;
+  const next = miss.find(r=>r.getBoundingClientRect().top > hh+4) || miss[0];
+  next.classList.add("missing"); haptic();
+  scrollToEl(next, "center");
+}
+let CUR_SEC = null;
+function markCurrentSec(){
+  const hh = Math.max((document.getElementById("fhead")?.offsetHeight||0) + 40, innerHeight*0.45);
+  let cur = "meta"; document.querySelectorAll('#f .cap[data-sec]').forEach(c=>{ if(c.getBoundingClientRect().top < hh) cur = c.dataset.sec; });
+  if(cur===CUR_SEC) return; CUR_SEC = cur;
+  document.querySelectorAll("#fhChips button").forEach(b=>b.classList.toggle("cur", b.dataset.sec===cur));
+  const on = document.querySelector(`#fhChips button[data-sec="${cur}"]`);
+  if(on){ const box=on.parentElement; box.scrollTo({left:on.offsetLeft-16, behavior:"smooth"}); }
+}
+// чернетка: відповіді (без фото) зберігаються на телефоні, щоб нічого не загубилось
+const draftKey = () => ASSIGNMENT?.id ? "ms_draft_"+ASSIGNMENT.id : null;
+let SAVE_T = null;
+function saveDraft(){
+  const key = draftKey(); if(!key) return;
+  clearTimeout(SAVE_T);
+  SAVE_T = setTimeout(()=>{
+    const o={}; Object.keys(data).forEach(k=>{ if(!k.startsWith("photo_") && data[k]!=null) o[k]=data[k]; });
+    try{ localStorage.setItem(key, JSON.stringify(o)); const sv=document.getElementById("fhSaved"); if(sv){ sv.textContent="✓ Збережено"; sv.className="ok"; } }catch(e){}
+  }, 400);
+}
+function clearDraft(){ const key=draftKey(); try{ key && localStorage.removeItem(key); }catch(e){} }
+function restoreDraft(){
+  const key = draftKey(); if(!key) return 0;
+  let o=null; try{ o = JSON.parse(localStorage.getItem(key)||"null"); }catch(e){}
+  if(!o) return 0; let n=0;
+  Object.entries(o).forEach(([k,v])=>{
+    if(k==="location" || v==null) return;
+    if(k.endsWith("_detail")){ const t=document.querySelector(`[data-q="${k.slice(0,-7)}"] .detail textarea`); if(t){ t.value=v; data[k]=v; } return; }
+    const r = document.querySelector(`[data-q="${k}"]`); if(!r) return;
+    const seg = r.querySelector(".seg");
+    if(seg){ const b=seg.querySelector(`button[data-v="${v}"]`); if(b){ seg.querySelectorAll("button").forEach(x=>x.className=""); b.className="on-"+v; data[k]=v; n++; } return; }
+    const sc = r.querySelector(".scale");
+    if(sc){ sc.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.textContent===String(v))); data[k]=+v; n++; return; }
+    const cs = r.querySelector(".csel");
+    if(cs){ const opts=[...cs.querySelectorAll(".csel-opt")].map(x=>x.textContent);
+      if(opts.includes(v)) cs._setVal(v); else if(opts.includes("Інше")){ cs._setVal("Інше"); const oi=r.querySelector('input[type="text"]'); if(oi){ oi.style.display="block"; oi.value=v; } }
+      data[k]=v; n++; return; }
+    const inp = r.querySelector("label input, label textarea, :scope > div > textarea, :scope > div > input");
+    if(inp){ inp.value=v; data[k]=v; n++; }
+  });
+  return n;
+}
 function updateProg(){
-  const req = requiredKeys();
+  buildFormHead();
+  const req = visibleReq();
   const done = req.filter(k=>isFilled(data[k])).length;
+  { const fl=document.getElementById("fhFill"); if(fl) fl.style.width = (req.length?done/req.length*100:0)+"%";
+    const c=document.getElementById("fhCnt"); if(c) c.textContent = `${done} з ${req.length} відповідей`;
+    const left=req.length-done, e=document.getElementById("fhEta"); if(e) e.textContent = left ? `≈ ${Math.max(1,Math.round(left*12/60))} хв` : "усе готово ✓";
+    const lc=document.getElementById("fhLoc"); if(lc) lc.textContent = data.location || "Анкета";
+    document.querySelectorAll("#fhChips button").forEach(b=>{ const ks=req.filter(k=>secOfKey(k)===b.dataset.sec);
+      b.classList.toggle("done", ks.length>0 && ks.every(k=>isFilled(data[k]))); });
+    const jb=document.getElementById("jumpMiss"); if(jb) jb.classList.toggle("on", done>0 && done<req.length);
+  }
+  saveDraft();
   req.forEach(k=>{ if(isFilled(data[k])){ const r=document.querySelector(`[data-q="${k}"]`); if(r) r.classList.remove("missing"); } });
-  const label = done===req.length ? "Надіслати звіт" : `Заповнено ${done}/${req.length}`;
+  const label = done===req.length ? "Надіслати звіт" : `Надіслати · ${done}/${req.length}`;
   if(tg?.MainButton){ tg.MainButton.setText(label); data.location?tg.MainButton.enable():tg.MainButton.disable(); }
   submitBtn.textContent=label; submitBtn.disabled=!data.location;
 }
@@ -763,12 +905,29 @@ async function doSubmit(){
   if(tg.MainButton){ tg.MainButton.showProgress(); tg.MainButton.disable(); }
   try{
     const res = await api("submit", buildRecord());
-    if(res.ok){ tg.HapticFeedback?.notificationOccurred?.("success");
-      gate("✅","Дякуємо! Звіт прийнято","Ваш звіт збережено. 🙏<br><br><b>Щоб отримати бонуси</b> — напишіть менеджеру, з яким ви спілкувались, і повідомте, що заповнили анкету таємного покупця.<br><br>Дякуємо, що допомагаєте Кебабці ставати кращою! 🧡"); }
+    if(res.ok){ tg.HapticFeedback?.notificationOccurred?.("success"); clearDraft(); showDone(); }
     else if(res.error==="already_done"){ gate("✔️","Звіт уже здано","Це завдання вже закрите."); }
     else { alertMsg("Не вдалося надіслати: "+(res.error||"невідома помилка")); }
   }catch(e){ alertMsg("Помилка мережі. Спробуйте ще раз."); }
   finally{ if(tg.MainButton){ tg.MainButton.hideProgress(); tg.MainButton.enable(); } }
+}
+function showDone(){
+  const req = visibleReq(), done = req.filter(k=>isFilled(data[k])).length;
+  const ph = PHOTOS.filter(p=>!(p.k==="photo_toilet"&&HIDE_TOILET_PHOTO)), phDone = ph.filter(p=>data[p.k]).length;
+  const com = Object.keys(data).filter(k=>(k.endsWith("_detail")||k.startsWith("comment")) && isFilled(data[k])).length;
+  const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.date||"");
+  const when = [dm ? `${+dm[3]} ${MONTHS_GEN[+dm[2]]}` : data.date, data.entry_time&&data.exit_time ? `${data.entry_time}–${data.exit_time}` : data.entry_time].filter(Boolean).join(", ");
+  document.getElementById("gate").innerHTML = `<div class="done-ic">✅</div><h2>Дякуємо, звіт надіслано</h2>
+    <p>${escH([data.location, when].filter(Boolean).join(" · "))}<br>Адміністратор уже отримав ваш звіт.</p>
+    <div class="done-card"><div><span>Відповідей</span><b>${done} / ${req.length}</b></div><div><span>Фото</span><b>${phDone} / ${ph.length}</b></div><div><span>Коментарів</span><b>${com}</b></div></div>
+    <div class="done-bonus"><b>Щоб отримати бонуси</b>, напишіть менеджеру, з яким ви спілкувались, і повідомте, що заповнили анкету таємного покупця. Дякуємо, що допомагаєте Кебабці ставати кращою! 🧡</div>
+    ${ASSIGNMENT?.code?`<p class="done-note">Код ${escH(ASSIGNMENT.code)} більше не діє. Це вікно можна закрити.</p>`:`<p class="done-note">Це вікно можна закрити.</p>`}
+    <button class="gbtn dark" id="doneClose">Закрити</button>`;
+  document.body.classList.add("gating");
+  document.getElementById("jumpMiss")?.classList.remove("on");
+  if(tg?.MainButton) tg.MainButton.hide();
+  document.getElementById("doneClose").onclick = () => { try{ tg ? tg.close() : null; }catch(e){} };
+  window.scrollTo(0,0);
 }
 function alertMsg(m){ try{ tg?.showAlert ? tg.showAlert(m) : alert(m); }catch(e){ alert(m); } }
 submitBtn.onclick=doSubmit;
@@ -795,29 +954,40 @@ function showForm(){ document.body.classList.remove("gating"); }
 // Екран вводу коду для покупця
 function showCodeEntry(err){
   document.getElementById("gate").innerHTML =
-    `<div class="ic">🔑</div><h2>Вхід за кодом</h2>
-     <p>Введіть код доступу, який вам надіслали.</p>
-     <input id="codeInput" type="text" autocapitalize="characters" placeholder="Напр. K7X4QM"
-       style="max-width:230px;margin:16px auto 0;text-align:center;text-transform:uppercase;font-size:19px;letter-spacing:3px;font-weight:700;">
-     ${err?`<p style="color:var(--no);margin-top:10px">${err}</p>`:""}
-     <button id="codeBtn" style="display:block;margin:14px auto 0;background:var(--btn);color:var(--btn-text);border:none;border-radius:10px;padding:12px 28px;font-size:15px;font-weight:600;cursor:pointer;">Увійти</button>`;
+    `<div class="key-ic">🔑</div><h2>Введіть код доступу</h2>
+     <p>6 символів, які вам надіслав адміністратор. Код одноразовий і привʼязаний до однієї локації.</p>
+     <div class="otp"><div class="otp-tiles" id="otpTiles">${"<span></span>".repeat(6)}</div>
+       <input id="codeInput" type="text" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" maxlength="6" aria-label="Код доступу"></div>
+     <div class="otp-hint ${err?"bad":""}">${err||"Можна вставити код цілим"}</div>
+     <ol class="steps"><li><b>Відвідайте заклад</b> як звичайний гість і зробіть замовлення</li>
+       <li><b>Заповніть анкету</b>: близько 10 хвилин, відповіді зберігаються самі</li>
+       <li><b>Додайте фото</b>: чек, фасад, зал, страва, туалет</li></ol>
+     <button id="codeBtn" class="gbtn" disabled>Продовжити</button>`;
   document.body.classList.add("gating");
   document.body.classList.remove("admin");
   if(tg?.MainButton) tg.MainButton.hide();
   const inp = document.getElementById("codeInput");
   const btn = document.getElementById("codeBtn");
+  const tiles = [...document.querySelectorAll("#otpTiles span")];
+  const paint = () => { const v=(inp.value||"").toUpperCase().replace(/[^A-Z0-9А-ЯІЇЄҐ]/g,"").slice(0,6); if(v!==inp.value) inp.value=v;
+    tiles.forEach((t,i)=>{ t.textContent=v[i]||""; t.classList.toggle("cur", document.activeElement===inp && i===Math.min(v.length,5)); });
+    btn.disabled = v.length<6; };
+  inp.addEventListener("input", paint); inp.addEventListener("focus", paint); inp.addEventListener("blur", paint);
+  document.getElementById("otpTiles").onclick = () => inp.focus();
+  paint();
   const go = async () => {
     const code = (inp.value||"").trim();
     if(!code){ inp.focus(); return; }
     btn.textContent = "Перевірка…"; btn.disabled = true;
     try{
       const res = await api("redeem_code", { code });
+      if(res.ok && res.assignment) res.assignment.code = res.assignment.code || code.toUpperCase();
       if(res.ok && res.admin){
         const me = await api("me", null);
         if(me.is_admin){ ADMIN_LOCATIONS = me.locations||[]; IS_SUPER = me.is_super===true; NOTIFY = me.notify===true; TOUR_DONE = me.tour_done!==false; adminApp(); return; }
         showCodeEntry("Доступ відкрито. Закрийте й відкрийте застосунок ще раз.");
       } else if(res.ok){
-        applyAssignment(res.assignment); showForm();
+        applyAssignment(res.assignment); showForm(); window.scrollTo(0,0);
         if(tg?.MainButton){ tg.MainButton.setText("Надіслати звіт"); tg.MainButton.show(); }
         updateProg();
       } else {
@@ -844,7 +1014,9 @@ function applyAssignment(a){
   const tq = document.querySelector('.row[data-q="toilet_clean"]');
   if(tq) tq.style.display = HIDE_TOILET_PHOTO ? "none" : "";
   if(HIDE_TOILET_PHOTO) data.toilet_clean = null;
-  updateProg();
+  const restored = restoreDraft();
+  updateProg(); markCurrentSec();
+  if(restored){ const sv=document.getElementById("fhSaved"); if(sv){ sv.textContent=`Відновлено ${restored} відповідей`; sv.className="ok"; } }
 }
 // ================= АДМІН-КАБІНЕТ =================
 const scoreCol = (p) => p>=80?"var(--G)":p>=60?"var(--Y)":"var(--R)";
