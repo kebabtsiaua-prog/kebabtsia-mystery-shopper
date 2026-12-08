@@ -326,6 +326,11 @@
   .loc .nm{flex:1; min-width:0;}
   .loc .nm b{display:block; font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .loc .nm > span{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px; font-size:12.5px; color:var(--hint);}
+  @media (min-width:720px){
+    .kpis{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);}
+    .kpi-col{display:contents;}
+    .bars{height:180px;}
+  }
   .loc .dl{font-size:12.5px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
 </style>
 </head>
