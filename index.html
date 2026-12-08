@@ -281,6 +281,52 @@
   .photo-thumb{display:block; text-decoration:none; color:var(--hint);}
   .photo-thumb img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; border:1px solid var(--sep); display:block;}
   .photo-thumb span{display:block; font-size:11px; text-align:center; margin-top:4px;}
+  /* ---- Головна адміна v2 (CRM-стиль: увага → цифри → динаміка → локації) ---- */
+  body.admin .brandhead img{height:48px;}
+  .pill{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap;}
+  .pill i{width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block;}
+  .p-ok{color:var(--G); background:var(--Gt);} .p-warn{color:var(--Y); background:var(--Yt);} .p-bad{color:var(--R); background:var(--Rt);}
+  .p-mute{color:var(--hint); background:var(--field); font-weight:600;} .p-acc{color:var(--link); background:var(--field); cursor:pointer;}
+  .att{margin:12px 16px 0; background:var(--card); border:1.5px solid var(--Rb); border-radius:16px; padding:12px 14px 4px;}
+  .att.calm{border-color:var(--sep); padding-bottom:12px;}
+  .att-row{display:flex; align-items:center; gap:11px; padding:10px 0; border-top:1px solid var(--sep); cursor:pointer;}
+  .att-row:first-of-type{margin-top:10px;}
+  .att-ic{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; font-size:13px; font-weight:800; flex-shrink:0;}
+  .att-tx{flex:1; min-width:0; font-size:14px; font-weight:600; line-height:1.3;}
+  .att-tx small{display:block; font-size:12.5px; color:var(--hint); font-weight:400; margin-top:1px;}
+  .kpis{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:10px; margin:12px 16px 0;}
+  .kpi{min-width:0; background:var(--card); border:1px solid var(--sep); border-radius:16px; padding:13px 14px;}
+  .kpi .num{font-size:40px; font-weight:800; letter-spacing:-.03em; line-height:1; margin:8px 0; font-variant-numeric:tabular-nums;}
+  .kpi .num small{font-size:20px; color:var(--hint); font-weight:700;}
+  .kpi .num.s{font-size:28px; margin:6px 0 2px;}
+  .kpi-col{display:grid; gap:10px;}
+  .cmp{border-top:1px solid var(--sep); margin-top:12px; padding-top:9px; display:grid; gap:5px;}
+  .cmp div{display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--hint);}
+  .cmp b{flex:1; min-width:0; color:var(--text); font-weight:700; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .cmp span{flex-shrink:0;}
+  .stripes{display:flex; gap:2px; height:20px; margin-top:8px;}
+  .stripes i{flex:1; border-radius:2px; background:var(--field);} .stripes i.f{background:var(--btn);}
+  .bars{display:flex; align-items:flex-end; gap:8px; height:150px; padding:14px 14px 10px;}
+  .bars .b{flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; cursor:pointer;}
+  .bars .b .col{flex:1; width:100%; display:flex; align-items:flex-end; min-height:0;}
+  .bars .b i{width:100%; border-radius:8px 8px 4px 4px; background:var(--field); min-height:6px;}
+  .bars .b.on i{background:var(--btn);}
+  .bars .b span{font-size:11.5px; color:var(--hint);} .bars .b.on span{color:var(--text); font-weight:700;}
+  .bars .b em{font-style:normal; font-size:11.5px; font-weight:700; color:var(--hint); font-variant-numeric:tabular-nums;}
+  .bars .b.on em{color:var(--link);}
+  .fchips{display:flex; gap:6px; overflow-x:auto; padding:0 16px 10px; scrollbar-width:none;}
+  .fchip{flex-shrink:0; font-size:13px; font-weight:600; padding:7px 12px; border-radius:999px; background:var(--card); border:1px solid var(--sep); cursor:pointer; white-space:nowrap;}
+  .fchip em{font-style:normal; color:var(--hint); margin-left:4px; font-weight:500;}
+  .fchip.on{background:var(--text); color:var(--card); border-color:var(--text);} .fchip.on em{color:inherit; opacity:.6;}
+  .loc{display:flex; align-items:center; gap:12px; padding:11px 14px; border-top:1px solid var(--sep); cursor:pointer;}
+  .loc:first-child, .lbl + .loc{border-top:none;} .loc:active{background:var(--field);}
+  .ring{width:44px; height:44px; flex-shrink:0; position:relative;}
+  .ring svg{width:44px; height:44px; transform:rotate(-90deg); display:block;}
+  .ring b{position:absolute; inset:0; display:grid; place-items:center; font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .loc .nm{flex:1; min-width:0;}
+  .loc .nm b{display:block; font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .loc .nm > span{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px; font-size:12.5px; color:var(--hint);}
+  .loc .dl{font-size:12.5px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -781,10 +827,11 @@ function attachNotify(){
 const TOUR = [
   {t:null, h:"Вітаємо в кабінеті 👋", p:"Тут зібрані всі перевірки таємних покупців по наших точках: оцінки, рейтинг і повні звіти. Покажу коротко, як це читати."},
   {t:"code", h:"🔑 Коди для покупців", p:"Цим займається Олена: обирає точку, створює одноразовий код і передає його таємному покупцю. З цим кодом покупець відкриває анкету й оцінює візит. Вам тут нічого робити не треба, просто знайте, звідки беруться звіти."},
-  {t:"todo", h:"Ще не перевірено", p:"Точки, де цього місяця ще не було таємного покупця. Так видно, скільки перевірок ще попереду."},
   {t:"months", h:"Місяць", p:"Перемикайте місяць, щоб подивитися результати за інший період."},
-  {t:"hero", h:"Головні цифри", p:"Середня оцінка мережі за місяць і порівняння з минулим місяцем. 🟢 85% і вище — добре, 🟡 70–84% — є над чим працювати, 🔴 нижче 70% — треба розбиратися."},
-  {t:"rating", h:"Рейтинг точок", p:"Усі перевірені точки від найкращої до найгіршої і як змінилась оцінка за місяць. Натисніть на точку, і відкриється повний звіт: відповіді, коментарі покупця, фото."},
+  {t:"attention", h:"Потребує уваги", p:"Перше, що варто глянути: точки з оцінкою нижче 60%, точки, де таємного покупця не було понад 45 днів, і порушення, яке повторюється найчастіше. Натисніть рядок, щоб перейти до деталей. Якщо все добре, тут буде «Усе спокійно»."},
+  {t:"hero", h:"Головні цифри", p:"Середня оцінка мережі за місяць і порівняння з минулим місяцем. Колір цифри: 🟢 80% і вище — добре, 🟡 60–79% — є над чим працювати, 🔴 нижче 60% — треба розбиратися. Праворуч: скільки точок перевірено і скільки разів покупці відповіли «Ні»."},
+  {t:"rating", h:"Локації", p:"Усі точки від найкращої до найгіршої: кільце з оцінкою, коли була перевірка і як змінилась оцінка за місяць. Дата жовтіє після 30 днів і червоніє після 45. Натисніть на точку, і відкриється повний звіт: відповіді, коментарі покупця, фото."},
+  {t:"todo", h:"Не перевірено", p:"Точки, де цього місяця ще не було таємного покупця. Натисніть таку точку, і вона підставиться в код доступу вгорі."},
   {t:"sections", h:"Де сильні, а де слабкі", p:"Середній результат мережі по кожному етапу: прийом замовлення, видача, якість страв, персонал, чистота."},
   {t:"fails", h:"Найчастіші порушення", p:"Пункти, на які покупці найчастіше відповідали «Ні». З цього варто починати розмову з керуючими точок."},
   {t:"notify", h:"🔔 Сповіщення", p:"Хочете отримувати сповіщення, щойно якусь точку перевірять, щоб знати одразу? Увімкніть цей перемикач, і бот напише вам: яка точка, яка оцінка і що сподобалось чи ні."},
@@ -1028,6 +1075,37 @@ function trendSVG(pts, cur){
   </svg>`;
 }
 
+// ---- Головна адміна v2 ----
+let LOC_FILTER = "all";
+const DAY = 864e5;
+// дата останньої перевірки локації (за всі місяці)
+function lastCheck(name){
+  const d = ADMIN_REPORTS.filter(r=>r.location_name===name && r.created_at).map(r=>+new Date(r.created_at));
+  return d.length ? Math.max(...d) : null;
+}
+const daysAgo = t => t==null ? null : Math.max(0, Math.floor((Date.now()-t)/DAY));
+function agoTxt(n){ if(n==null) return "ще не перевіряли"; if(n===0) return "сьогодні"; if(n===1) return "вчора";
+  const a=n%10,b=n%100; return `${n} ${(a===1&&b!==11)?"день":(a>=2&&a<=4&&(b<10||b>=20))?"дні":"днів"} тому`; }
+const ageCls = n => n==null||n>45 ? "p-bad" : n>30 ? "p-warn" : "p-mute";
+function ring44(p){
+  const r=18, c=2*Math.PI*r;
+  if(p==null) return `<div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" style="stroke:var(--sep)" stroke-width="4" stroke-dasharray="3 3"/></svg><b style="color:var(--hint)">—</b></div>`;
+  return `<div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" style="stroke:var(--field)" stroke-width="4"/>
+    <circle cx="22" cy="22" r="${r}" fill="none" style="stroke:${scoreCol(p)}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}"/></svg><b>${p}</b></div>`;
+}
+function failsOf(reps){
+  const fails = [];
+  SECTIONS.forEach(s=>s.q.forEach(q=>{
+    if(q.t && q.t!=="bin" || !q.w) return;
+    const asked = reps.filter(r=>r.answers?.[q.k]!=null);
+    const n = asked.filter(r=>r.answers[q.k]==="no").length;
+    if(n) fails.push({q:q.q, s:s.title, n, of:asked.length});
+  }));
+  return fails.sort((a,b)=>b.n-a.n || b.n/b.of-a.n/a.of);
+}
+const noCount = reps => failsOf(reps).reduce((s,f)=>s+f.n,0);
+const plNum = (n,one,few,many) => { const a=n%10,b=n%100; return (a===1&&b!==11)?one:(a>=2&&a<=4&&(b<10||b>=20))?few:many; };
+
 function renderList(){
   const periods = periodsList();
   if(!ADMIN_PERIOD || !periods.includes(ADMIN_PERIOD)) ADMIN_PERIOD = periods[0] || null;
@@ -1035,22 +1113,16 @@ function renderList(){
   const prevP = prevPeriodOf(ADMIN_PERIOD), prevReps = prevP ? reportsFor(prevP) : [];
   const avg = avgOf(reps.map(pctOf)), prevAvg = avgOf(prevReps.map(pctOf));
   const prevMonth = prevP ? MONTHS_GEN[+prevP.split("-")[1]] : "";
+  const curMonth = ADMIN_PERIOD ? MONTHS_UK[+ADMIN_PERIOD.split("-")[1]] : "";
   const checked = new Set(reps.map(r=>r.location_name));
   const total = ADMIN_LOCATIONS.length;
-  const remaining = ADMIN_LOCATIONS.filter(l=>!checked.has(l.name));
-  const doneN = total - remaining.length;
+  const unchecked = ADMIN_LOCATIONS.filter(l=>!checked.has(l.name))
+    .map(l=>({l, ago:daysAgo(lastCheck(l.name))})).sort((a,b)=>(b.ago??1e9)-(a.ago??1e9));
+  const doneN = total - unchecked.length;
+  const fails = failsOf(reps);
 
-  let h = `<div class="adm-h"><small>Кабінет адміністратора</small><span class="tour-link" id="tourAgain">Як тут усе влаштовано?</span></div>`;
+  let h = `<div class="adm-h"><small>Кабінет адміністратора · ${total} ${plNum(total,"локація","локації","локацій")}</small><span class="tour-link" id="tourAgain">Як тут усе влаштовано?</span></div>`;
   h += `<div data-tour="code">${codeGenBlock()}</div>`;
-
-  // Що ще не перевірено в поточному місяці — одразу під кодом (тап по локації підставляє її в код)
-  const nd = new Date(), nowP = `${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,"0")}`;
-  const doneNow = new Set(reportsFor(nowP).map(r=>r.location_name));
-  const todo = ADMIN_LOCATIONS.filter(l=>!doneNow.has(l.name));
-  h += `<div class="h2" data-tour="todo"><b>Ще не перевірено · ${MONTHS_UK[+nowP.split("-")[1]]}</b><span>${todo.length?`${todo.length} з ${total}`:""}</span></div>`;
-  h += todo.length ? `<div class="card pad"><div class="chips">${todo.map(l=>`<span class="chip-loc todo" data-n="${escH(l.name)}">${escH(l.name)}</span>`).join("")}</div>
-      <div style="font-size:12px;color:var(--hint);margin-top:9px">Тапніть локацію — вона підставиться в код вище.</div></div>`
-    : `<div class="okbox">✓ Усі локації перевірено цього місяця</div>`;
 
   h += `<div class="h2" data-tour="months"><b>Місяць перевірок</b></div><div class="months">`;
   if(!periods.length) h += `<span class="mchip on">Немає даних</span>`;
@@ -1058,31 +1130,74 @@ function renderList(){
   h += `</div>`;
 
   if(ADMIN_PERIOD){
+    // Потребує уваги
+    const att = [];
+    reps.filter(r=>pctOf(r)<60).sort((a,b)=>pctOf(a)-pctOf(b)).slice(0,3).forEach(r=>{
+      const weak = SECTIONS.map(s=>({t:s.title, v:secPct(r,s.id)})).filter(x=>x.v!=null).sort((a,b)=>a.v-b.v)[0];
+      att.push(`<div class="att-row" data-open="${ADMIN_REPORTS.indexOf(r)}"><div class="att-ic p-bad">${pctOf(r)}</div>
+        <div class="att-tx">${escH(r.location_name)} нижче 60%<small>${weak?`найслабше: «${escH(weak.t)}» ${weak.v}%`:"відкрийте звіт"}</small></div><div class="chev">›</div></div>`);
+    });
+    const stale = unchecked.filter(u=>u.ago==null||u.ago>45);
+    if(stale.length) att.push(`<div class="att-row" data-filter="todo"><div class="att-ic p-warn">!</div>
+      <div class="att-tx">${stale.length} ${plNum(stale.length,"локація","локації","локацій")} без перевірки понад 45 днів<small>${stale.slice(0,3).map(u=>escH(u.l.name)).join(", ")}${stale.length>3?"…":""}</small></div><div class="chev">›</div></div>`);
+    const top = fails[0];
+    if(top && top.of>=2 && top.n/top.of>=.5) att.push(`<div class="att-row" data-jump="fails"><div class="att-ic p-warn">↻</div>
+      <div class="att-tx">«${escH(top.q)}»: «Ні» у ${top.n} з ${top.of}<small>Найчастіше порушення мережі</small></div><div class="chev">›</div></div>`);
+    h += att.length
+      ? `<div class="att" data-tour="attention"><span class="pill p-bad"><i></i>Потребує уваги · ${att.length}</span>${att.join("")}</div>`
+      : `<div class="att calm" data-tour="attention"><span class="pill p-ok"><i></i>Усе спокійно</span>
+          <div style="font-size:13.5px;color:var(--hint);margin-top:8px">Немає локацій нижче 60% і довгих пауз між перевірками.</div></div>`;
+
     // Головні цифри
     const d = prevAvg!=null ? avg-prevAvg : null;
-    h += `<div class="hero" data-tour="hero">
-      <div class="score" style="background:${scoreBg(avg)}">
-        <div class="lbl">Середня оцінка</div>
-        <div class="big" style="color:${scoreCol(avg)}">${avg}%</div>
-        <div class="vd" style="color:${scoreCol(avg)}">${verdictOf(avg)}</div>
-        ${d!=null?`<div class="dl">${deltaHTML(d)} <span>до ${prevMonth} (${prevAvg}%)</span></div>`:""}
-      </div>
-      <div class="side">
-        <div class="mini"><div><b>${reps.length}<span class="of"> ${reps.length%10===1&&reps.length%100!==11?"звіт":"звітів"}</span></b><small>за ${MONTHS_UK[+ADMIN_PERIOD.split("-")[1]]}</small></div></div>
-        <div class="mini">${ringSVG(total?doneN/total:0)}<div><b>${doneN}<span class="of">/${total}</span></b><small>локацій перевірено</small></div></div>
+    const best = reps[0];
+    const nc = noCount(reps), perR = reps.length ? nc/reps.length : null, pperR = prevReps.length ? noCount(prevReps)/prevReps.length : null;
+    const fmt1 = v => v==null ? "—" : (Math.round(v*10)/10).toLocaleString("uk-UA");
+    h += `<div class="kpis" data-tour="hero">
+      <div class="kpi"><div class="lbl">Середня оцінка</div>
+        <div class="num" style="color:${scoreCol(avg)}">${avg}<small>%</small></div>
+        ${d!=null?`<span class="pill ${d>0?"p-ok":d<0?"p-bad":"p-mute"}">${d>0?"↑ "+d+" п.п.":d<0?"↓ "+(-d)+" п.п.":"без змін"} до ${prevMonth}</span>`:`<span class="pill p-mute">${verdictOf(avg)}</span>`}
+        <div class="cmp">${prevAvg!=null?`<div><span>${MONTHS_UK[+prevP.split("-")[1]]}</span><b>${prevAvg}%</b></div>`:""}
+          ${best?`<div><span>Найкраща</span><b>${pctOf(best)}%</b></div><div style="justify-content:flex-end"><b>${escH(best.location_name)}</b></div>`:""}</div></div>
+      <div class="kpi-col">
+        <div class="kpi"><div class="lbl">Перевірено</div><div class="num s">${doneN}<small>/${total}</small></div>
+          <div class="stripes">${Array.from({length:total},(_,i)=>`<i class="${i<doneN?"f":""}"></i>`).join("")}</div></div>
+        <div class="kpi"><div class="lbl">Порушень</div><div class="num s">${nc}</div>
+          <span class="delta" style="color:${perR==null||pperR==null||perR===pperR?"var(--hint)":perR<pperR?"var(--G)":"var(--R)"}">≈ ${fmt1(perR)} на звіт${pperR!=null?` · було ${fmt1(pperR)}`:""}</span></div>
       </div></div>`;
 
-    // Рейтинг локацій зі зміною до минулого місяця
-    h += `<div class="h2" data-tour="rating"><b>Рейтинг локацій</b><span>${prevP?`зміна до ${prevMonth}`:"тапніть — відкриється звіт"}</span></div><div class="card">`;
-    reps.forEach((r,i)=>{
-      const p = pctOf(r), pr = locReport(r.location_name, prevP);
-      h += `<div class="bar-row" data-i="${ADMIN_REPORTS.indexOf(r)}"><div class="rk">${i+1}</div>
-        <div class="bmain"><div class="bname">${escH(r.location_name||"—")}</div>
-          <div class="track"><div class="fill" style="width:${p}%;background:${scoreCol(p)}"></div></div></div>
-        <div class="pct"><b style="color:${scoreCol(p)}">${p}%</b>${pr?deltaHTML(p-pctOf(pr)):`<span class="delta" style="color:var(--hint)">новий</span>`}</div>
-        <div class="chev">›</div></div>`;
+    // Динаміка (кольоровий лише вибраний місяць)
+    const tp = periods.slice(0,6).reverse().map(p=>({p, v:avgOf(reportsFor(p).map(pctOf))}));
+    if(tp.length>=2){
+      const lo = Math.max(0, Math.min(...tp.map(t=>t.v))-15), hi = Math.max(...tp.map(t=>t.v));
+      h += `<div class="h2"><b>Динаміка мережі</b><span>середня оцінка по місяцях</span></div><div class="card"><div class="bars" id="trend">` +
+        tp.map(t=>`<div class="b ${t.p===ADMIN_PERIOD?"on":""}" data-p="${t.p}"><em>${t.v}</em><div class="col"><i style="height:${Math.round(12+(t.v-lo)/((hi-lo)||1)*88)}%"></i></div><span>${MONTHS_SHORT[+t.p.split("-")[1]]}</span></div>`).join("") +
+        `</div></div>`;
+    }
+
+    // Локації
+    const low = reps.filter(r=>pctOf(r)<60);
+    const flt = LOC_FILTER;
+    h += `<div class="h2" data-tour="rating"><b>Локації</b><span>${prevP?`зміна до ${prevMonth}`:"тапніть — відкриється звіт"}</span></div>
+      <div class="fchips"><span class="fchip ${flt==="all"?"on":""}" data-f="all">Усі<em>${total}</em></span>
+      <span class="fchip ${flt==="low"?"on":""}" data-f="low">Нижче 60%<em>${low.length}</em></span>
+      <span class="fchip ${flt==="todo"?"on":""}" data-f="todo" data-tour="todo">Не перевірено<em>${unchecked.length}</em></span></div><div class="card">`;
+    const rows = [];
+    if(flt!=="todo") (flt==="low"?low:reps).forEach(r=>{
+      const p=pctOf(r), pr=locReport(r.location_name, prevP), ago=daysAgo(r.created_at?+new Date(r.created_at):null);
+      const dd = pr ? p-pctOf(pr) : null;
+      rows.push(`<div class="loc" data-i="${ADMIN_REPORTS.indexOf(r)}">${ring44(p)}
+        <div class="nm"><b>${escH(r.location_name||"—")}</b><span><span class="pill ${ageCls(ago)==="p-mute"?"p-mute":ageCls(ago)}">${agoTxt(ago)}</span>${r.shopper_name?escH(r.shopper_name):""}</span></div>
+        ${dd==null?`<span class="dl" style="color:var(--hint)">новий</span>`:`<span class="dl" style="color:${dd>0?"var(--G)":dd<0?"var(--R)":"var(--hint)"}">${dd>0?"↑ "+dd:dd<0?"↓ "+(-dd):"="}</span>`}</div>`);
     });
-    h += `</div>`;
+    if(flt==="all" && unchecked.length) rows.push(`<div class="lbl" style="padding:12px 14px 8px;border-top:1px solid var(--sep);background:var(--field)">Ще не перевірено цього місяця · ${unchecked.length}</div>`);
+    if(flt!=="low") unchecked.forEach(u=>{
+      rows.push(`<div class="loc todo" data-n="${escH(u.l.name)}">${ring44(null)}
+        <div class="nm"><b>${escH(u.l.name)}</b><span><span class="pill ${ageCls(u.ago)}">${u.ago==null?"ще не перевіряли":"остання: "+agoTxt(u.ago)}</span></span></div>
+        <span class="pill p-acc">Код</span></div>`);
+    });
+    h += (rows.length ? rows.join("") : `<div class="empty" style="padding:22px">Тут порожньо</div>`) + `</div>`;
+    if(flt!=="low" && unchecked.length) h += `<div style="font-size:12px;color:var(--hint);margin:7px 16px 0">Тапніть неперевірену локацію — вона підставиться в код угорі.</div>`;
 
     // Мережа по розділах
     const secs = sectionAvgs(reps), prevSecs = Object.fromEntries(sectionAvgs(prevReps).map(x=>[x.s.id,x.v]));
@@ -1093,24 +1208,11 @@ function renderList(){
           <div class="pct"><b style="color:${scoreCol(v)}">${v}%</b>${prevSecs[s.id]!=null?deltaHTML(v-prevSecs[s.id]):""}</div></div>`).join("") + `</div>`;
     }
 
-    // Найчастіші порушення (питання з «Ні»)
-    const fails = [];
-    SECTIONS.forEach(s=>s.q.forEach(q=>{
-      if(q.t && q.t!=="bin" || !q.w) return;
-      const asked = reps.filter(r=>r.answers?.[q.k]!=null);
-      const n = asked.filter(r=>r.answers[q.k]==="no").length;
-      if(n) fails.push({q:q.q, s:s.title, n, of:asked.length});
-    }));
-    fails.sort((a,b)=>b.n-a.n || b.n/b.of-a.n/a.of);
-    h += `<div class="h2" data-tour="fails"><b>Найчастіші порушення</b><span>у скількох звітах «Ні»</span></div>`;
+    // Найчастіші порушення
+    h += `<div class="h2" data-tour="fails" id="failsH"><b>Найчастіші порушення</b><span>у скількох звітах «Ні»</span></div>`;
     h += fails.length ? `<div class="card">` + fails.slice(0,5).map(f=>`<div class="fail"><div class="q">${f.q}<small>${f.s}</small></div>
         <span class="cnt">${f.n} з ${f.of}</span></div>`).join("") + `</div>`
       : `<div class="okbox">✓ Порушень цього місяця немає</div>`;
-
-    // Динаміка середньої оцінки по місяцях
-    const tp = periods.slice(0,6).reverse().map(p=>({p, v:avgOf(reportsFor(p).map(pctOf))}));
-    if(tp.length>=2) h += `<div class="h2"><b>Динаміка</b><span>середня оцінка по місяцях</span></div><div class="card trend" id="trend">${trendSVG(tp, ADMIN_PERIOD)}</div>`;
-
   } else {
     h += `<div class="empty">Ще немає жодного звіту.</div>`;
   }
@@ -1125,14 +1227,18 @@ function renderList(){
   attachPdfPick(reps);
   attachNotify();
   document.getElementById("tourAgain").onclick = () => startTour();
-  A.querySelectorAll(".chip-loc.todo").forEach(c=>c.onclick=()=>{
+  const toTop = () => { document.querySelector(".scroll").scrollTop=0; window.scrollTo({top:0,behavior:"smooth"}); };
+  A.querySelectorAll(".loc.todo").forEach(c=>c.onclick=()=>{
     document.querySelector("#cgLocHolder .csel")._setVal(c.dataset.n); haptic();
-    document.getElementById("cgResult").innerHTML="";
-    document.querySelector(".scroll").scrollTop=0; window.scrollTo({top:0,behavior:"smooth"});
+    document.getElementById("cgResult").innerHTML=""; toTop();
   });
   A.querySelectorAll(".acc-h:not(.nt)").forEach(x=>x.onclick=()=>x.parentElement.classList.toggle("open"));
-  A.querySelectorAll(".mchip[data-p], #trend g[data-p]").forEach(c=>c.onclick=()=>{ ADMIN_PERIOD=c.dataset.p; renderList(); });
-  A.querySelectorAll(".bar-row").forEach(c=>c.onclick=()=>openDetail(ADMIN_REPORTS[+c.dataset.i]));
+  A.querySelectorAll(".mchip[data-p], #trend .b[data-p]").forEach(c=>c.onclick=()=>{ ADMIN_PERIOD=c.dataset.p; renderList(); });
+  A.querySelectorAll(".fchip").forEach(c=>c.onclick=()=>{ const y=window.scrollY; LOC_FILTER=c.dataset.f; haptic(); renderList(); window.scrollTo(0,y); });
+  A.querySelectorAll(".loc[data-i], .att-row[data-open]").forEach(c=>c.onclick=()=>openDetail(ADMIN_REPORTS[+(c.dataset.i??c.dataset.open)]));
+  A.querySelectorAll(".att-row[data-filter]").forEach(c=>c.onclick=()=>{ LOC_FILTER=c.dataset.filter; renderList();
+    document.querySelector('[data-tour="rating"]')?.scrollIntoView({behavior:"smooth"}); });
+  A.querySelectorAll(".att-row[data-jump]").forEach(c=>c.onclick=()=>document.getElementById("failsH")?.scrollIntoView({behavior:"smooth"}));
   document.querySelector(".scroll").scrollTop = 0;
 }
 
