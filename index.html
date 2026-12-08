@@ -332,6 +332,52 @@
     .bars{height:180px;}
   }
   .loc .dl{font-size:12.5px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  /* ---- Сторінка звіту v2 ---- */
+  .rhero{margin:10px 16px 0; background:var(--card); border:1px solid var(--sep); border-radius:16px; padding:16px;}
+  .rtop{display:flex; gap:16px; align-items:center;}
+  .ringbig{width:96px; height:96px; flex-shrink:0; position:relative;}
+  .ringbig svg{width:96px; height:96px; transform:rotate(-90deg); display:block;}
+  .ringbig b{position:absolute; inset:0; display:grid; place-items:center; font-size:26px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+  .ringbig b small{font-size:14px; color:var(--hint); font-weight:700; margin-left:1px;}
+  .ringbig b{display:flex; align-items:center; justify-content:center;}
+  .rtx{flex:1; min-width:0;}
+  .rtx .nm{font-size:22px; font-weight:800; line-height:1.15; letter-spacing:-.01em; margin:3px 0 4px; overflow-wrap:anywhere;}
+  .rtx .sub{font-size:13px; color:var(--hint); font-weight:600;} .rtx .sub em{font-style:normal; font-weight:400;}
+  .rmeta{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; padding-top:12px; border-top:1px solid var(--sep);}
+  .rmeta span{font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:999px; background:var(--field);}
+  .rsec{display:grid; grid-template-columns:minmax(0,1fr) auto 40px; grid-template-areas:"nm pc of" "tr tr tr"; column-gap:10px; row-gap:8px; align-items:baseline; padding:12px 14px; border-top:1px solid var(--sep);}
+  .rsec:first-child{border-top:none;}
+  .rsec .nm{grid-area:nm;} .rsec .track{grid-area:tr;} .rsec b{grid-area:pc;} .rsec small{grid-area:of;}
+  .rsec .nm{font-size:13.5px; font-weight:600; line-height:1.25;}
+  .rsec .track{position:relative; overflow:visible;}
+  .rsec .track u{position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; background:var(--text); opacity:.35; border-radius:1px; z-index:1;}
+  .rsec b{font-size:14px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums;}
+  .rsec small{font-size:11.5px; color:var(--hint); text-align:right; font-variant-numeric:tabular-nums;}
+  .rleg{font-size:11.5px; color:var(--hint); padding:2px 14px 10px; display:flex; align-items:center; gap:6px;}
+  .rleg u{width:2px; height:12px; background:var(--text); opacity:.35; display:inline-block;}
+  .rfail{display:flex; gap:12px; padding:12px 14px; border-top:1px solid var(--sep); align-items:flex-start;}
+  .rfail:first-child{border-top:none;}
+  .rfail .xi{width:26px; height:26px; border-radius:8px; background:var(--Rt); color:var(--R); display:grid; place-items:center; font-size:12px; font-weight:900; flex-shrink:0;}
+  .rfail .q{flex:1; min-width:0; font-size:14px; font-weight:600; line-height:1.3;}
+  .rfail .q small{display:block; font-size:12.5px; color:var(--hint); font-weight:400; margin-top:2px;}
+  .rfail .q small b{color:var(--Y); font-weight:700; white-space:nowrap;}
+  .rfail.more{display:none;} .rmore{display:block; width:100%; padding:12px; border:none; border-top:1px solid var(--sep); background:none; color:var(--link); font:inherit; font-size:14px; font-weight:600; cursor:pointer;}
+  .rfail .q i{display:block; font-size:13px; font-weight:400; margin-top:4px; color:var(--text); opacity:.75;}
+  .rfail .minus{font-size:13px; padding-top:2px;}
+  .rphotos{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 16px;}
+  .rphotos a{position:relative; display:block; border-radius:14px; overflow:hidden; aspect-ratio:1; background:var(--field);}
+  .rphotos img{width:100%; height:100%; object-fit:cover; display:block;}
+  .rphotos span{position:absolute; left:6px; bottom:6px; font-size:11.5px; font-weight:700; color:#fff; background:rgba(0,0,0,.55); padding:3px 8px; border-radius:7px;}
+  .rdet{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px 14px;}
+  .rdet div{padding:9px 8px 9px 0; font-size:14px; font-weight:600; overflow-wrap:anywhere;}
+  .rdet small{display:block; font-size:12px; color:var(--hint); font-weight:400; margin-bottom:2px;}
+  .acc-h .pill{flex-shrink:0;}
+  .abtn.big{padding:15px; font-size:16px; border-radius:14px;}
+  @media (min-width:720px){
+    .rphotos{grid-template-columns:repeat(5,minmax(0,1fr));}
+    .rdet{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .rsec{grid-template-columns:220px minmax(0,1fr) 48px 44px; grid-template-areas:"nm tr pc of"; align-items:center;}
+  }
 </style>
 </head>
 <body>
@@ -1475,81 +1521,105 @@ function attachPdfPick(reps){
     downloadPDF(r, btn);
   };
 }
+// скільки місяців поспіль (включно з цим) на локації «Ні» в цьому пункті
+function repeatMonths(r, k){
+  const ps = periodsList(); let i = ps.indexOf(r.period), n = 0;
+  while(i>=0 && i<ps.length){ const lr = locReport(r.location_name, ps[i]); if(lr?.answers?.[k]==="no"){ n++; i++; } else break; }
+  return n;
+}
+function ringBig(p){
+  const R=40, c=2*Math.PI*R;
+  return `<div class="ringbig"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R}" fill="none" style="stroke:var(--field)" stroke-width="8"/>
+    <circle cx="48" cy="48" r="${R}" fill="none" style="stroke:${scoreCol(p)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}"/></svg><b>${p}<small>%</small></b></div>`;
+}
 function openDetail(r){
   const ans = r.answers||{}, p = pctOf(r);
   const prevP = prevPeriodOf(r.period), pr = locReport(r.location_name, prevP);
   const time = (ans.entry_time||ans.exit_time) ? `${ans.entry_time||"—"}–${ans.exit_time||"—"}` : "";
-  let h = `<div class="d-back" id="dback">‹ Усі локації</div>
-    <div class="dhead">
-      <div class="card dloc"><div class="lbl">Локація · ${r.period?monthLabel(r.period):""}</div>
-        <div class="nm">${escH(r.location_name||"—")}</div>
-        <div class="meta">${ans.date?`📅 ${escH(ans.date)}`:""}${time?` · 🕒 ${escH(time)}`:""}${r.shopper_name?`<br>👤 ${escH(r.shopper_name)}`:""}</div></div>
-      <div class="dscore" style="background:${scoreBg(p)}"><div class="lbl">Оцінка</div>
-        <div class="big" style="color:${scoreCol(p)}">${p}%</div>
-        <div class="pts">${r.score_earned??"—"} з ${r.score_max??"—"} б.</div>
-        <div class="vd" style="color:${scoreCol(p)}">${verdictOf(p)}</div></div>
-    </div>`;
-  if(pr) h += `<div class="prev-line">${monthLabel(prevP)}: ${pctOf(pr)}% → зараз ${p}% · ${deltaHTML(p-pctOf(pr))}</div>`;
-  h += `<div style="margin:12px 16px 0"><button id="dlBtn" class="abtn">${PDF_BTN_LABEL}</button></div>`;
+  const mon = r.period ? MONTHS_UK[+r.period.split("-")[1]] : "";
+  const d = pr ? p-pctOf(pr) : null;
+  const dTxt = d==null ? "" : d>0 ? `<span style="color:var(--G)">↑ ${d} п.п.</span>` : d<0 ? `<span style="color:var(--R)">↓ ${-d} п.п.</span>` : `<span>без змін</span>`;
+  const meta = [ans.date||time ? `📅 ${escH([ans.date,time].filter(Boolean).join(" · "))}` : "",
+    r.shopper_name ? `👤 ${escH(r.shopper_name)}` : "", ans.amount ? `🧾 ${escH(ans.amount)} грн` : ""].filter(Boolean);
 
-  // Результат по розділах (зі зміною до минулого місяця)
+  let h = `<div class="d-back" id="dback">‹ Усі локації</div>
+    <div class="rhero">
+      <div class="rtop">${ringBig(p)}
+        <div class="rtx"><div class="lbl">Перевірка · ${escH(mon)}</div>
+          <div class="nm">${escH(r.location_name||"—")}</div>
+          <div class="sub">${r.score_earned??"—"} з ${r.score_max??"—"} балів${dTxt?` · ${dTxt}`:""}${pr?` <em>до ${MONTHS_GEN[+prevP.split("-")[1]]}</em>`:""}</div>
+          <span class="pill ${p>=80?"p-ok":p>=60?"p-warn":"p-bad"}" style="margin-top:8px"><i></i>${verdictOf(p)}</span></div></div>
+      ${meta.length?`<div class="rmeta">${meta.map(m=>`<span>${m}</span>`).join("")}</div>`:""}
+    </div>`;
+
+  // Розділи
+  const net = sectionAvgs(reportsFor(r.period)), netAll = avgOf(reportsFor(r.period).map(pctOf));
   const secs = SECTIONS.map(s=>({s, sc:r.section_scores?.[s.id], v:secPct(r,s.id)})).filter(x=>x.v!=null);
   if(secs.length){
-    h += `<div class="h2"><b>Результат по розділах</b>${pr?`<span>зміна до ${MONTHS_GEN[+prevP.split("-")[1]]}</span>`:""}</div><div class="card">` +
-      secs.map(({s,sc,v})=>{ const pv = pr ? secPct(pr,s.id) : null;
-        return `<div class="sec-row"><div class="nm">${s.title}</div>
-        <div class="track"><div class="fill" style="width:${v}%;background:${scoreCol(v)}"></div></div>
-        <div class="pct"><b style="color:${scoreCol(v)}">${v}% <small>${sc.earned}/${sc.max}</small></b>${pv!=null?deltaHTML(v-pv):""}</div></div>`; }).join("") + `</div>`;
+    h += `<div class="h2"><b>Розділи</b>${netAll!=null?`<span>мережа: ${netAll}%</span>`:""}</div><div class="card">` +
+      secs.map(({s,sc,v})=>{ const nv = net.find(x=>x.s.id===s.id)?.v;
+        return `<div class="rsec"><div class="nm">${s.title}</div>
+        <div class="track">${nv!=null?`<u style="left:${nv}%" title="мережа ${nv}%"></u>`:""}<div class="fill" style="width:${v}%;background:${scoreCol(v)}"></div></div>
+        <b style="color:${scoreCol(v)}">${v}%</b><small>${sc.earned}/${sc.max}</small></div>`; }).join("") +
+      `<div class="rleg"><u></u> середнє по мережі</div></div>`;
   }
 
-  // Що виправити — усі «Ні»
+  // Що виправити
   const fails=[];
-  SECTIONS.forEach(s=>s.q.forEach(q=>{ if((!q.t||q.t==="bin")&&ans[q.k]==="no") fails.push({s:s.title,q:q.q,d:ans[q.k+"_detail"],w:q.w}); }));
-  h += `<div class="h2"><b>Що виправити${fails.length?` · ${fails.length}`:""}</b></div>`;
-  h += fails.length ? `<div class="failbox">` + fails.map(f=>`<div class="fail"><span class="x">✗</span>
-      <div class="q">${f.q}<small>${f.s}</small>${f.d?`<i>«${escH(f.d)}»</i>`:""}</div>${f.w?`<span class="minus">−${f.w} б.</span>`:""}</div>`).join("") + `</div>`
-    : `<div class="okbox">✓ Порушень не виявлено — усі пункти виконано</div>`;
+  SECTIONS.forEach(s=>s.q.forEach(q=>{ if((!q.t||q.t==="bin")&&ans[q.k]==="no") fails.push({s:s.title,q:q.q,d:ans[q.k+"_detail"],w:q.w,rep:repeatMonths(r,q.k)}); }));
+  fails.sort((a,b)=>(b.w||0)-(a.w||0));
+  h += `<div class="h2"><b>Що виправити${fails.length?` · ${fails.length}`:""}</b>${fails.some(f=>f.rep>=2)?`<span>помаранчеве — повторюється</span>`:""}</div>`;
+  h += fails.length ? `<div class="card">` + fails.map((f,i)=>`<div class="rfail${i>=5&&fails.length>6?" more":""}"><span class="xi">✕</span>
+      <div class="q">${f.q}<small>${f.s}${f.rep>=2?` · <b>повторюється ${f.rep} міс.</b>`:""}</small>${f.d?`<i>«${escH(f.d)}»</i>`:""}</div>${f.w?`<span class="minus">−${f.w}</span>`:""}</div>`).join("") + (fails.length>6?`<button class="rmore" id="rmore">Показати ще ${fails.length-5}</button>`:"") + `</div>`
+    : `<div class="okbox">✓ Порушень не виявлено, усі пункти виконано</div>`;
+
+  // Фото
+  const ph = Object.entries(r.photos||{});
+  if(ph.length){
+    h += `<div class="h2"><b>Фото · ${ph.length}</b><span>тапніть, щоб відкрити</span></div><div class="rphotos">` +
+      ph.map(([slot,url])=>`<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="" loading="lazy"><span>${PHOTO_LABELS[slot]||slot}</span></a>`).join("") + `</div>`;
+  }
 
   // Динаміка локації
   const lp = periodsList().slice(0,6).reverse().map(x=>{ const lr=locReport(r.location_name,x); return lr?{p:x,v:pctOf(lr)}:null; }).filter(Boolean);
-  if(lp.length>=2) h += `<div class="h2"><b>Динаміка локації</b><span>оцінка по місяцях</span></div><div class="card trend">${trendSVG(lp, r.period)}</div>`;
+  if(lp.length>=2){
+    const lo = Math.max(0, Math.min(...lp.map(t=>t.v))-15), hi = Math.max(...lp.map(t=>t.v));
+    h += `<div class="h2"><b>Динаміка локації</b><span>оцінка по місяцях</span></div><div class="card"><div class="bars" style="height:130px">` +
+      lp.map(t=>`<div class="b ${t.p===r.period?"on":""}" style="cursor:default"><em>${t.v}</em><div class="col"><i style="height:${Math.round(12+(t.v-lo)/((hi-lo)||1)*88)}%;${t.p===r.period?`background:${scoreCol(t.v)}`:""}"></i></div><span>${MONTHS_SHORT[+t.p.split("-")[1]]}</span></div>`).join("") + `</div></div>`;
+  }
 
   // Деталі візиту
   const det=[["Співробітник",[ans.employee,ans.employee_desc].filter(Boolean).join(" · ")],
     ["Чек",[ans.receipt_num&&("№ "+ans.receipt_num),ans.amount&&(ans.amount+" грн")].filter(Boolean).join(" · ")],
     ["Замовлення",ans.order],["Людей у черзі",ans.queue_count],["Очікування в черзі",ans.queue_time],["Загальний час",ans.total_time]].filter(x=>x[1]);
-  if(det.length) h += `<div class="h2"><b>Деталі візиту</b></div><div class="card" style="padding:0 14px">` +
-    det.map(([l,v])=>`<div class="d-item"><div class="d-q">${l}</div><div class="d-a" style="font-weight:500">${escH(v)}</div></div>`).join("") + `</div>`;
+  if(det.length) h += `<div class="h2"><b>Деталі візиту</b></div><div class="card rdet">` +
+    det.map(([l,v])=>`<div><small>${l}</small>${escH(v)}</div>`).join("") + `</div>`;
 
-  // Усі відповіді — згорнуті по розділах
+  // Усі відповіді
   h += `<div class="h2"><b>Усі відповіді</b><span>тапніть розділ</span></div><div class="card">`;
   SECTIONS.forEach(s=>{
-    const v = secPct(r,s.id); let rows="";
+    let rows="", no=0, sc=[];
     s.q.forEach(q=>{
-      const a = ans[q.k], det = q.d && ans[q.k+"_detail"] ? `<div class="d-detail">${escH(ans[q.k+"_detail"])}</div>` : "";
-      if(!q.t || q.t==="bin"){ if(a==null) return; rows += `<div class="d-item"><div class="d-q">${q.q}</div><div class="d-a">${binDisp(a)}</div>${det}</div>`; }
-      else if(q.t==="scale"){ if(a==null) return; rows += `<div class="d-item"><div class="d-q">${q.q}</div><div class="d-a" style="color:${scoreCol(+a*10)}">${a}/10</div></div>`; }
-      else if(a) rows += `<div class="d-item"><div class="d-q">${q.q}</div><div class="d-a" style="font-weight:500">${escH(a)}</div>${det}</div>`;
+      const a = ans[q.k], dt = q.d && ans[q.k+"_detail"] ? `<div class="d-detail">${escH(ans[q.k+"_detail"])}</div>` : "";
+      if(!q.t || q.t==="bin"){ if(a==null) return; if(a==="no") no++; rows += `<div class="d-item"><div class="d-q">${q.q}</div><div class="d-a">${binDisp(a)}</div>${dt}</div>`; }
+      else if(q.t==="scale"){ if(a==null) return; sc.push(+a); rows += `<div class="d-item"><div class="d-q">${q.q}</div><div class="d-a" style="color:${scoreCol(+a*10)}">${a}/10</div></div>`; }
+      else if(a) rows += `<div class="d-item"><div class="d-q">${q.q}</div><div class="d-a" style="font-weight:500">${escH(a)}</div>${dt}</div>`;
     });
     if(!rows) return;
-    h += `<div class="acc"><div class="acc-h"><b>${s.title}</b>${v!=null?`<span style="font-size:13px;font-weight:800;color:${scoreCol(v)}">${v}%</span>`:""}<span class="acc-chev">▾</span></div>
-      <div class="acc-b">${rows}</div></div>`;
+    const tag = no ? `<span class="pill p-bad">${no} «Ні»</span>`
+      : sc.length ? `<span class="pill p-mute">${(sc.reduce((x,y)=>x+y,0)/sc.length).toFixed(1).replace(".",",")} / 10</span>`
+      : secPct(r,s.id)!=null ? `<span class="pill p-ok">усе так</span>` : "";
+    h += `<div class="acc"><div class="acc-h"><b>${s.title}</b>${tag}<span class="acc-chev">▾</span></div><div class="acc-b">${rows}</div></div>`;
   });
   h += `</div>`;
+  h += `<div style="margin:20px 16px 0"><button id="dlBtn" class="abtn big">📄 ${PDF_BTN_LABEL.replace(/^\S+\s/,"")}</button></div>`;
 
-  if(r.photos && Object.keys(r.photos).length){
-    h += `<div class="h2"><b>Фотодокази</b></div><div class="photo-grid">`;
-    Object.entries(r.photos).forEach(([slot,url])=>{
-      const l = PHOTO_LABELS[slot]||slot;
-      h += `<a href="${url}" target="_blank" rel="noopener" class="photo-thumb"><img src="${url}" alt="${l}" loading="lazy"><span>${l}</span></a>`;
-    });
-    h += `</div>`;
-  }
   A.innerHTML = h;
   document.getElementById("dback").onclick = renderList;
   { const b=document.getElementById("dlBtn"); b.onclick = ()=>downloadPDF(r, b); }
   A.querySelectorAll(".acc-h").forEach(x=>x.onclick=()=>x.parentElement.classList.toggle("open"));
-  document.querySelector(".scroll").scrollTop = 0;
+  { const m=document.getElementById("rmore"); if(m) m.onclick=()=>{ A.querySelectorAll(".rfail.more").forEach(x=>x.classList.remove("more")); m.remove(); }; }
+  document.querySelector(".scroll").scrollTop = 0; window.scrollTo(0,0);
 }
 
 async function initApp(){
